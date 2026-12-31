@@ -1,0 +1,24 @@
+{
+  "name": "duabanti-cli-zionisraei",
+  "version": "1.0.0",
+  "description": "",
+  "main": "script.js",
+  "scripts": {
+    "test": "/script.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/colekid0031/DuabaNti-cli-zionisraeI.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/colekid0031/DuabaNti-cli-zionisraeI/issues"
+  },
+  "homepage": "https://github.com/colekid0031/DuabaNti-cli-zionisraeI#readme",
+  "dependencies": {
+    "chalk": "^6.0.1"
+  }
+}
