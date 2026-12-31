@@ -8,8 +8,8 @@ while (true) {
     const Entry = await rl.question(': ');
     console.log(`Command ran: ${chalk.whiteBright(`${Entry}`)}`);
 // basic capital protection
-const userEntry = Entry.toLowerCase()
-
+let userEntry = Entry.toLowerCase()
+ userEntry = userEntry.trimEnd();
 // exit is they type close
     if (userEntry === 'close') {
         console.log (`${chalk.red( `Closing terminal...`)}`)
