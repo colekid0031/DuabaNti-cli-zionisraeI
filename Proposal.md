@@ -9,14 +9,3 @@
 
 
 
-  <!-- // check if they selected planner
-// const isFlipped = await handleCommand(answer);
-
-// if(isFlipped){
-//     const Pl = readline.createInterface({ input, output });
-
-//     while(true){
-
-//     }
-//     break;
-// } -->
