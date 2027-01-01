@@ -3,7 +3,9 @@ import { stdin as input, stdout as output } from 'node:process';
 import chalk from 'chalk';
 import { cmdHandler, plannerHandler } from './cmdHandler.js';
 import { fixInput } from './validateInput.js';
+import { runPlanner } from './planner.js';
 
+let closed = false;
 const rl = readline.createInterface({ input, output });
 while (true) {
     const Entry = await rl.question(': ');
@@ -12,30 +14,33 @@ while (true) {
 
  const userEntry = fixInput(Entry);
 // exit is they type close
-    if (userEntry === 'close') {
-        console.log (`${chalk.red( `Closing terminal...`)}`)
-        break;
-    }
+if (userEntry === 'close' || userEntry === 'stop' || userEntry === 'end') {
+    console.log(chalk.red('Closing terminal...'));
+    closed = true;
+    break;
+}
  
 let plannerKey = await cmdHandler(userEntry);
 if(plannerKey){
     break;
 }
-
-
 }
 rl.close(); // Important: exits the script when done
 
-const pl = readline.createInterface({ input, output });
-while (true) {
-    const Entry = await pl.question(`: `)
-    console.log(`Command ran: ${chalk.whiteBright(`${Entry}`)}`);
+
+if (!closed) {
+    const pl = readline.createInterface({ input, output });
+
+    while (true) {
+        const Entry = await pl.question(`: `)
+        console.log(`Command ran: ${chalk.whiteBright(`${Entry}`)}`);
 // basic capital protection
-     const userEntry = fixInput(Entry);
+        const userEntry = fixInput(Entry);
      
 // exit is they type close
-    if (userEntry === 'close') {
-        console.log (`${chalk.red( `Closing terminal...`)}`)
+    if (userEntry === 'close' || userEntry === 'stop' || userEntry === 'end') {
+        console.log(chalk.red('Closing terminal...'));
+        closed = true;
         break;
     }
 
@@ -46,6 +51,9 @@ if(planner){
     break;
 }
 }
-rl.close(); // Important: exits the script when done
+pl.close(); // Important: exits the script when done
+}
 
-runPlanner()
+if (!closed) {
+    await runPlanner();
+}

@@ -39,3 +39,34 @@ export  async function plannerHandler(command){
             return false;
         }
 }
+
+// Function handles the planner itself
+
+
+export async function plannerHandle(command) {
+    switch (command) {
+
+        case 'done':
+            return 'done';
+
+        case 'close':
+        case 'stop':
+        case 'end':
+            return 'close';
+
+        case 'help':
+            console.log(
+                `${chalk.redBright('Commands:')} ${chalk.whiteBright('status, help, done, close')}`
+            );
+            return 'handled';
+
+        case 'status':
+            console.log(
+                chalk.green('Planner running. Enter your items one by one.')
+            );
+            return 'handled';
+
+        default:
+            return 'item';
+    }
+}
